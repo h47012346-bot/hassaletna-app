@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حصّالتنا - تحويش جماعي وفردي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4faf6;
+      --white: #ffffff;
+      --surface-alt: #f9fafb;
+      --track-bg: #e5e7eb;
+      --green-main: #10b981;
+      --green-dark: #047857;
+      --green-light: #d1fae5;
+      --green-soft: #ecfdf5;
+      --text-main: #064e3b;
+      --text-muted: #4b5563;
+      --border: #d1fae5;
+      --border-subtle: #f3f4f6;
+      --dashed-border: #cbd5e1;
+      --shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.12);
+    }
+
+    body.dark-mode {
+      --bg: #07110e;
+      --white: #0e1e19;
+      --surface-alt: #132821;
+      --track-bg: #1e3a31;
+      --green-main: #10b981;
+      --green-dark: #34d399;
+      --green-light: #1b3d32;
+      --green-soft: #10261f;
+      --text-main: #ecfdf5;
+      --text-muted: #9ca3af;
+      --border: #1d3f34;
+      --border-subtle: #18332a;
+      --dashed-border: #285244;
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .calligraphy {
+      font-family: 'Aref Ruqaa', 'Cairo', serif;
+      letter-spacing: 0.2px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .global-theme-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .theme-toggle-btn {
+      background: var(--white);
+      color: var(--text-main);
+      border: 2px solid var(--green-light);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--green-main);
+      transform: translateY(-1px);
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .setup-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .setup-header .icon {
+      font-size: 42px;
+      margin-bottom: 4px;
+      display: inline-block;
+      color: var(--green-dark);
+    }
+
+    .setup-header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .setup-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--green-light);
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.25s;
+      background: var(--surface-alt);
+      color: var(--text-main);
+    }
+
+    .form-group input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--green-main);
+    }
+
+    .count-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--green-light);
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn.active {
+      background: var(--green-main);
+      color: #fff;
+      border-color: var(--green-main);
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2,
+      .members-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--green-main);
+      color: #ffffff;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .btn-primary:hover {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-light);
+    }
+
+    .btn-secondary:hover {
+      background: var(--green-light);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .quote-card {
+      background: linear-gradient(135deg, #047857 0%, #10b981 100%);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    body.dark-mode .quote-card {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .quote-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .quote-text {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.75;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .quote-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quote-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quote-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .goal-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .goal-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .percent-badge {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 2px solid var(--green-main);
+      padding: 6px 14px;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .progress-wrapper {
+      background: var(--track-bg);
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 14px;
+    }
+
+    .progress-segment {
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+      background: var(--green-soft);
+      padding: 12px;
+      border-radius: 14px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stat-box strong {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .leader-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--dashed-border);
+      font-size: 13px;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .member-card {
+      border-top: 5px solid var(--green-main);
+    }
+
+    .member-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .member-name {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .share-pill {
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .member-metrics {
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .member-metrics div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .member-metrics div:last-child {
+      margin-bottom: 0;
+    }
+
+    .add-box {
+      display: flex;
+      gap: 6px;
+    }
+
+    .add-box input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 11px;
+      border: 2px solid var(--green-light);
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      background: var(--surface-alt);
+      color: var(--text-main);
+    }
+
+    .add-box select {
+      width: auto;
+      padding: 9px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .add-box .tx-btn {
+      color: #fff;
+      border: none;
+      padding: 0 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .history-header h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .history-list {
+      list-style: none;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+      gap: 8px;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    .amount-withdraw {
+      color: #ef4444;
+    }
+
+    .delete-entry {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #064e3b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal h3 {
+      margin-bottom: 8px;
+      color: var(--green-dark);
+      font-size: 22px;
+    }
+
+    .modal p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="global-theme-bar">
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">الوضع الليلي</span>
+      </button>
+    </div>
+
+    <!-- شاشة الإعداد -->
+    <div id="setupScreen" class="card">
+      <div class="setup-header">
+        <div class="icon">❖</div>
+        <h1 class="calligraphy">✦ حصّالتنا ✦</h1>
+        <p>تحويش فردي أو جماعي من شخص واحد لحد 10 أشخاص نحو هدف واضح</p>
+      </div>
+
+      <form id="setupForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="goalNameInput">اسم الهدف</label>
+            <input type="text" id="goalNameInput" placeholder="مثال: رحلة أو جهاز جديد" required />
+          </div>
+          <div class="form-group">
+            <label for="goalPriceInput">سعر الهدف (بالجنيه)</label>
+            <input type="number" id="goalPriceInput" min="1" step="any" placeholder="مثال: 15000" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>عدد المشاركين في الحصّالة (1 إلى 10)</label>
+          <div class="count-presets" id="setupPresets"></div>
+          <input type="number" id="setupCountInput" min="1" max="10" value="2" required />
+        </div>
+
+        <div class="form-group">
+          <label>أسماء المشاركين</label>
+          <div class="members-grid" id="setupMembersContainer"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">✦ ابدأ رحلة التحويش ✦</button>
+      </form>
+    </div>
+
+    <!-- الشاشة الرئيسية -->
+    <div id="appScreen" class="hidden">
+      <div class="top-bar">
+        <div class="app-title calligraphy">❖ حصّالتنا ❖</div>
+        <div class="top-actions">
+          <button class="btn btn-secondary btn-sm" onclick="copySummaryReport()">📋 نسخ ملخص</button>
+          <button class="btn btn-secondary btn-sm" onclick="openBackupModal()">💾 نسخة احتياطية</button>
+          <button class="btn btn-secondary btn-sm" onclick="openEditGoalModal()">⚙️ تعديل البيانات</button>
+        </div>
+      </div>
+
+      <div class="card quote-card">
+        <div class="quote-badge" id="quoteCounter">رسالة اليوم</div>
+        <div class="quote-text calligraphy" id="dailyQuoteText"></div>
+        <div class="quote-actions">
+          <button class="quote-btn" onclick="nextQuote()">🔄 جملة تانية</button>
+          <button class="quote-btn" onclick="openQuotesModal()">✏️ تعديل الجمل التحفيزية</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="goal-header">
+          <div>
+            <div class="goal-subtitle" id="participantsBadge">هدف جماعي</div>
+            <div class="goal-title calligraphy" id="displayGoalName">الهدف</div>
+          </div>
+          <div class="percent-badge" id="overallPercent">0%</div>
+        </div>
+
+        <div class="progress-wrapper" id="progressBarContainer" title="نسبة الإنجاز المقسمة بين المشاركين"></div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span>إجمالي المحوّش</span>
+            <strong id="totalSavedDisplay">0 ج.م</strong>
+          </div>
+          <div class="stat-box">
+            <span>سعر الهدف</span>
+            <strong id="goalPriceDisplay">0 ج.م</strong>
+          </div>
+          <div class="stat-box">
+            <span>المتبقي</span>
+            <strong id="remainingDisplay">0 ج.م</strong>
+          </div>
+        </div>
+
+        <div class="leader-banner" id="leaderBanner"></div>
+      </div>
+
+      <div class="grid-2" id="membersCardsContainer"></div>
+
+      <div class="card">
+        <div class="history-header">
+          <h3 class="calligraphy">✦ سجل العمليات ✦</h3>
+          <button class="btn btn-secondary btn-sm" onclick="resetAllData()" style="color: #dc2626;">تصفير الكل</button>
+        </div>
+        <ul class="history-list" id="historyList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- مودال الجمل -->
+  <div class="modal-backdrop" id="quotesModal">
+    <div class="modal">
+      <h3 class="calligraphy">✦ الجمل التحفيزية ✦</h3>
+      <p>اكتب كل جملة تحفيزية في سطر مستقل، والموقع هيعرض واحدة منها تلقائياً كل يوم:</p>
+      <textarea id="quotesTextarea" rows="10"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('quotesModal')">إلغاء</button>
+        <button class="btn btn-primary btn-sm" style="width: auto;" onclick="saveCustomQuotes()">حفظ الجمل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تعديل الهدف والأعضاء -->
+  <div class="modal-backdrop" id="editGoalModal">
+    <div class="modal">
+      <h3 class="calligraphy">✦ تعديل الهدف والمشاركين ✦</h3>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>اسم الهدف</label>
+          <input type="text" id="editGoalName" />
+        </div>
+        <div class="form-group">
+          <label>سعر الهدف</label>
+          <input type="number" id="editGoalPrice" min="1" step="any" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>عدد المشاركين (1 إلى 10)</label>
+        <div class="count-presets" id="editPresets"></div>
+        <input type="number" id="editCountInput" min="1" max="10" />
+      </div>
+      <div class="form-group">
+        <label>أسماء المشاركين</label>
+        <div class="members-grid" id="editMembersContainer"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('editGoalModal')">إلغاء</button>
+        <button class="btn btn-primary btn-sm" style="width: auto;" onclick="saveEditedGoal()">حفظ التعديلات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال النسخ الاحتياطي -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal">
+      <h3 class="calligraphy">✦ نسخة احتياطية واستعادة ✦</h3>
+      <p>انسخ كود البيانات لحفظه أو الصق نسخة سابقة لاستعادتها على أي جهاز:</p>
+      <textarea id="backupTextarea" rows="8" placeholder='{"goalName":...}'></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('backupModal')">إغلاق</button>
+        <button class="btn btn-secondary btn-sm" onclick="copyBackupText()">نسخ الكود</button>
+        <button class="btn btn-primary btn-sm" style="width: auto;" onclick="importBackupData()">استعادة البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PALETTE = [
+      { main: '#10b981', dark: '#047857', soft: '#d1fae5' },
+      { main: '#0d9488', dark: '#0f766e', soft: '#ccfbf1' },
+      { main: '#2563eb', dark: '#1d4ed8', soft: '#dbeafe' },
+      { main: '#7c3aed', dark: '#6d28d9', soft: '#ede9fe' },
+      { main: '#d97706', dark: '#b45309', soft: '#fef3c7' },
+      { main: '#db2777', dark: '#be185d', soft: '#fce7f3' },
+      { main: '#0891b2', dark: '#0e7490', soft: '#cffafe' },
+      { main: '#65a30d', dark: '#4d7c0f', soft: '#ecfccb' },
+      { main: '#ea580c', dark: '#c2410c', soft: '#ffedd5' },
+      { main: '#4f46e5', dark: '#4338ca', soft: '#e0e7ff' }
+    ];
+
+    const DEFAULT_QUOTES = [
+      "ابدأ باللي معاك دلوقتي، المهم إنك تبدأ.",
+      "قرشك اللي بتحوشه النهاردة هو راحة بالك بكرة.",
+      "التحويش مش حرمان؛ ده اختيار لأولوية أهم.",
+      "خطوة صغيرة كل أسبوع أحسن من حماس يوم واحد.",
+      "قبل ما تصرف، اسأل نفسك: \"هل أنا محتاجها بجد؟\"",
+      "الحصالة بتكبر بالقرش، مش بالمعجزات.",
+      "متعة إنك تشتري اللي نفسك فيه من غير ما تتزنق أحلى بكتير.",
+      "كل مرة بتفوّت فيها مصروف مالوش لازمة، إنت بتكسب نفسك.",
+      "الانضباط في الأول صعب، وبعدها بيبقى طبع.",
+      "فلوسك اللي على جنب هي صوت عقلك وهو بيطمنك.",
+      "مش كل عرض لازم يتجاب؛ وفّر لهدفك.",
+      "الالتزام الجماعي يخلي الطريق أسهل والنتيجة أسرع.",
+      "اللي بتسيبه على جنب النهاردة هيشيلك في يوم ضغط.",
+      "مش لازم تصرف عشان تحس إنك مبسوط.",
+      "قرش محطوط صح أحسن من عشرة متصرفين في الهوا.",
+      "خليك أذكى من الإعلانات والعروض.",
+      "الحرية المالية بتبدأ بكلمة \"لأ\" لحاجات مش ضرورية.",
+      "كل جنيه له وظيفة؛ خليه يشتغل لصالحك.",
+      "الصبر على الكماليات بيجيب الأساسيات براحة.",
+      "التراكم هو السر؛ الرقم بيكبر من غير ما تحس.",
+      "الأمان المالي أحسن هدية تقدمها لنفسك.",
+      "إنت مش بتمنع نفسك، إنت بتجهز نفسك.",
+      "فرحة إنك تقول \"معايا فلوسها\" تستاهل كل صبر.",
+      "خليك ثابت لحد آخر خطوة، والهدف بقى أقرب.",
+      "كل قرش بتحوشه النهاردة هو لبنة في بيت حلمك بكرة.",
+      "التحويش مش حرمان، ده اختيار واعي لراحة بالك في المستقبل.",
+      "المبالغ الصغيرة لما تتجمع بتعمل أرقام كبيرة بتغير حياتك.",
+      "ادفع لنفسك أولًا قبل ما تدفع لأي التزام تاني.",
+      "اللي بيوفر جنيه النهاردة بيشتري حريته المالية بكرة.",
+      "الادخار عادة أذكى من إنك تستنى يفيض منك فلوس في آخر الشهر.",
+      "كل مرة بتقول فيها \"لا\" لكمالية مش ضرورية، بتقول \"آه\" لهدفك الكبير.",
+      "حصالتك الصغيرة شاهد صامت على إرادتك وقوتك.",
+      "التحويش بيعلمك تفرق بين الرغبة المؤقتة والاحتياج الحقيقي.",
+      "ابدأ باللي معاك مهما كان قليل، الاستمرارية هي اللي بتكبره.",
+      "الفلوس اللي بتتحوش في صمت بتتكلم بصوت عالي وقت الحاجة.",
+      "انضباطك المالي النهاردة هو أمانك النفسي غدًا.",
+      "لا تستهين بقيمة القليل المنتظم؛ النهر يبدأ بقطرات.",
+      "التحويش خطوة عملية نحو الاستقلال والاعتماد على النفس.",
+      "كل جنيه بتحفظه هو خطوة أبعد عن القلق والديون.",
+      "خلي هدف الادخار واضح قدام عينك عشان متنساش ليه بتبدأ.",
+      "التوفير الذكي بيخليك تشتري بقيمة أعلى وبجهد أقل.",
+      "النجاح المالي يبدأ من قرار بسيط: خصص جزء من دخلك للغد.",
+      "الحرية تبدأ لما تبطل تصرف كل اللي في جيبك.",
+      "ادخارك اليومي هو هدية بتقدمها لنفسك المستقبلية.",
+      "تجميع الفلوس مهارة بتتطور بالممارسة والالتزام مش بالحظ.",
+      "اصبر على البدايات؛ الثروة بتكبر زي الشجرة جذورها تحت الأرض الأول.",
+      "ركّز على زيادة دخلك وتقليل تسريب مصاريفك في نفس الوقت.",
+      "كل مشروع كبير بدأ بفكرة وجنيهات متراكمة.",
+      "متقارنش خطوتك الأولى بمرحلة متقدمة عند غيرك؛ ركّز في طريقك.",
+      "المال أداة ممتازة في إيد إنسان منضبط وعنده رؤية.",
+      "جمع الفلوس بخطة أحسن بكتير من الجري وراها بعشوائية.",
+      "القيمة اللي بتقدمها للناس هي الطريق الأصدق لتنمية دخلك.",
+      "كل مهارة جديدة بتتعلمها بتزود قدرتك على كسب المال.",
+      "اجمع رأس مالك بهدوء، واختار فرصتك بعناية ووعي.",
+      "الانضباط وقت الوفرة أهم من الانضباط وقت الشدة.",
+      "الفلوس بتحب الشخص اللي بيحترمها ويديرها بحكمة.",
+      "لا تنتظر المعجزات المالية؛ اصنع خطواتك خطوة بخطوة.",
+      "التراكم هو السر الحقيقي ورا كل رقم كبير.",
+      "استثمر في نفسك وعقلك؛ ده أعلى عائد ممكن يرجعلك.",
+      "خلي كل جنيه يشتغل لصالح هدفك مش ضد خطتك.",
+      "الصبر المالي ميزة نادرة، واللي بيملكها بيوصل بعيد.",
+      "اكتب أرقامك وتابعها؛ اللي بيتقاس بيتطور.",
+      "الفرص الكبيرة محتاجة استعداد مالي وجهد مستمر.",
+      "ابنِ قاعدتك المالية بثبات قبل ما تفكر في التوسع السريع.",
+      "حلمك يستاهل التعب اللي بتعمله عشانه دلوقتي.",
+      "الهدف الواضح يحول الأيام العادية لطريق مليان معنى.",
+      "مش لازم تشوف السلم كله؛ يكفي تشوف الدرجة اللي هتحط رجلك عليها دلوقتي.",
+      "التعب المؤقت أهون بكتير من ندم إنك مجربتش توصل.",
+      "كل يوم بتشتغل فيه على هدفك بيقربك خطوة حقيقية منه.",
+      "الحلم من غير خطة مجرد أمنية، ومع الالتزام بيصبح واقع.",
+      "لما تتعب، افتكر ليه بدأت من الأساس.",
+      "الثبات على الهدف أهم من السرعة في البداية.",
+      "التحديات جزء طبيعي من الطريق لأي حلم يستاهل.",
+      "آمن بقدرتك على التطور والتعلم في كل مرحلة.",
+      "خطوة صغيرة كل يوم أحسن من قفزة كبيرة مرة واحدة وتقف.",
+      "حلمك مش بعيد؛ هو محتاج صبر واستمرار ومتابعة.",
+      "اجعل هدفك بوصلتك لما تشتتك التفاصيل اليومية.",
+      "النجاح الحقيقي هو إنك متستسلمش عند أول عقبة.",
+      "كل عقبة بتعديها بتقويك وبتجهزك للمرحلة اللي بعدها.",
+      "الحلم الكبير محتاج نفس طويل وقلب مطمئن.",
+      "لا تقيس تقدمك بيوم واحد؛ قيسه بمسار أسابيع وشهور.",
+      "التزامك بكلمتك مع نفسك هو أساس تحقيق أهدافك.",
+      "ابدأ اليوم حتى لو بخطوة بسيطة جدًا؛ المهم تبدأ.",
+      "اللحظة اللي هتحقق فيها هدفك هتنسيك كل لحظة تعب.",
+      "حوش لحلمك، مش لغيرك.",
+      "خطوة بخطوة نحو الهدف.",
+      "انضباطك اليوم هو حريتك غدًا.",
+      "القليل المستمر يصنع الكثير.",
+      "حلمك يستاهل الصبر.",
+      "ادخار بوعي، حياة أهدأ.",
+      "لا تتوقف حتى تصل.",
+      "كل قرش له دور.",
+      "خطتك أقوى من التشتيت.",
+      "اصنع مستقبلك بإيدك.",
+      "ثباتك يصنع الفارق.",
+      "ركّز على الهدف الكبير.",
+      "أمانك المالي يبدأ بقرار.",
+      "خطوة اليوم تفرق بكرة.",
+      "التراكم سر الوصول.",
+      "آمن بحلمك واشتغل عليه.",
+      "اختياراتك الصغيرة تصنع حياتك.",
+      "الصبر طريق الإنجاز.",
+      "وعي مالي يعني راحة بال.",
+      "أنت أقرب مما تتخيل.",
+      "الفتور بييجي لما ننسى الصورة الكبيرة، فارجع راجع هدفك بهدوء.",
+      "مش مطلوب تكون مثالي كل يوم؛ مطلوب تكمل حتى لو بطاقتك أقل.",
+      "اللي وصلوا سبقونا ماكانوش بلا تعب، كانوا بس أكتر استمرارية.",
+      "لو حسيت إن الطريق طويل، قسم الهدف لمحطات صغيرة قريبة.",
+      "راحة البال اللي بتيجي من ترتيب أمورك تسوى كل مجهود بتبذله.",
+      "خليك لطيف مع نفسك وقت التعثر، وارجع لخطتك من غير لوم يوقفك.",
+      "أحيانًا التقدم بيكون غير مرئي لفترة، وبعدين يظهر فجأة في النتيجة.",
+      "حلمك محتاج إنك تحميه من التسويف ومن كلام المحبطين.",
+      "كل ما التزمت أكتر، ثقتك في نفسك بتزيد أكتر.",
+      "المستقبل بيتبني في اللحظات اللي محدش شايفك فيها بتجتهد.",
+      "التغيير الحقيقي يبدأ من جواك قبل ما يظهر في حسابك أو واقعك.",
+      "لا تنتظر الحماس يجيلك؛ ابدأ بالخطوة الصغيرة والحماس هييجي معاها.",
+      "القيمة اللي بتبنيها في نفسك وفي شغلك هي رصيدك الأبدي.",
+      "حتى أصعب يوم في السعي أفضل من يوم كامل بلا هدف.",
+      "خليك ثابت على المبدأ حتى لو اتغيرت الظروف حواليك.",
+      "كل شهر بيعدي وأنت ملتزم بخطتك هو انتصار جديد.",
+      "حلمك أمانة في رقبتك، وحافظ عليها بالعمل والصبر.",
+      "النجاح مش ضربة حظ؛ هو حصيلة أيام متواصلة من السعي.",
+      "ثق إن تعبك مش بيروح هدر؛ كل خطوة بتسيب أثر.",
+      "ابدأ من جديد كل ما احتجت، المهم تفضل ماشي في الاتجاه الصح.",
+      "كل جنيه بتحوشه النهاردة بيديك حرية تختار بكرة من غير ضغط.",
+      "متستقلش بالخمسة والعشرة جنيه؛ دول لما يتجمعوا بيعملوا فرق حقيقي.",
+      "التحويش قوة هادية بتظهر قيمتها وقت الجد.",
+      "اللي بيتحكم في مصاريفه بيتحكم في مسار حياته.",
+      "مش لازم تحوش مبلغ ضخم مرة واحدة؛ المهم متقطعش العادة.",
+      "الفلوس اللي بتصرفها في لحظة ملل كان ممكن تقربك خطوة من هدفك.",
+      "كل ما حصالتك أو حسابك يكبر، ثقتك في التزامك بتكبر معاه.",
+      "الادخار الذكي معناه إنك بتشتري مستقبلك بالتقسيط المريح.",
+      "قبل ما تشتري أي حاجة اسأل نفسك: دي هتفيدني ولا هتعطلني؟",
+      "التوفير مش بخل؛ التوفير ترتيب أولويات بعقل.",
+      "الفلوس المتوفرة هي السند الحقيقي وقت الأزمات والفرص.",
+      "لما تحوش بانتظام، بتحول دخلك البسيط لقوة شرائية كبيرة مع الوقت.",
+      "كل يوم بتعديه من غير صرف عشوائي هو مكسب صافي ليك.",
+      "متخليش العروض الوهمية تسرق منك فلوس كنت شايلها لحلمك.",
+      "التحويش بيعلمك الصبر، والصبر هو مفتاح أي إنجاز كبير.",
+      "الفكة اللي بتتبقى في جيبك آخر اليوم لو اتجمعت هتعمل رقم يبهرك.",
+      "حط لنفسك تحدي تحويش أسبوعي وشوف إرادتك هتوصل بيك لفين.",
+      "الغنى يبدأ بعقلية بتحافظ على القرش قبل ما تدور على المليون.",
+      "كل مرة بتقاوم فيها رغبة الشراء اللحظي، بتنتصر على نفسك.",
+      "التحويش بيخليك تنام مطمن إن بكرة مستعد له.",
+      "الفلوس اللي بتشيلها على جنب هي وقود مشاريعك الجاية.",
+      "لا تترك مصروفك للصدفة؛ وجه كل جنيه لمكانه الصح.",
+      "الادخار المنتظم بيصنع معجزات مالية على المدى الطويل.",
+      "فرق كبير بين شخص بيصرف عشان يبان غني، وشخص بيحوش عشان يبقى غني فعلًا.",
+      "كل شهر بتقفل فيه ميزانيتك بزيادة ولو بسيطة، أنت كسبان.",
+      "التحويش هو أول خطوة حقيقية للخروج من دايرة الاحتياج.",
+      "متستناش مرتبك أو مصروفك يزيد عشان تحوش؛ اتعود تحوش باللي معاك دلوقتي.",
+      "الفلوس المحوشة بتفتحلك أبواب مكانش ينفع تخبط عليها من غيرها.",
+      "خلي عندك هدف رقمي واضح، واكسره لأرقام صغيرة كل أسبوع.",
+      "الصرف العشوائي بيسرق عمرك ومجهودك من غير ما تحس.",
+      "كل ما قللت مصاريفك الجانبية، زادت سرعتك نحو هدفك الأساسي.",
+      "الادخار عادة الأذكياء اللي بيبصوا لقدام مش تحت رجليهم.",
+      "الفلوس اللي بتوفرها النهاردة هي راحة بالك في المستقبل.",
+      "متكسرش تحويشتك إلا للهدف اللي بدأتها عشانه.",
+      "الاستمرارية في التحويش أهم بكتير من قيمة المبلغ في البداية.",
+      "كل جنيه بتحطه في حصالتك هو رسالة لنفسك: أنا قد كلمتي.",
+      "التخطيط المالي البسيط بيحميك من الندم آخر الشهر.",
+      "لما تشوف رصيدك بيزيد، هتحس بمتعة أكبر بكتير من متعة الشراء المؤقت.",
+      "التحويش بيحولك من شخص مستهلك لشخص بيبني أصول وقيمة.",
+      "احترم المبالغ الصغيرة عشان ربنا يباركلك في المبالغ الكبيرة.",
+      "كل خطوة توفير بتعملها النهاردة بتختصر عليك شهور من التعب بعدين.",
+      "متسمحش للمظاهر تخليك تصرف فلوس أنت أولى بيها في مستقبلك.",
+      "التحويش سباق نفس طويل، واللي بيكمل فيه هو اللي بيفوز.",
+      "خصص نسبة ثابتة للادخار مهما كانت الظروف، واعتبرها التزام مقدس.",
+      "الفلوس اللي بتتجمع بصبر بتتبارك وبتعمل حاجة ليها قيمة.",
+      "بدل ما تشتكي من قلة الفلوس، راقب هي بتروح فين الأول.",
+      "كل ما نظمت صرفك، اكتشفت إن معاك فلوس أكتر مما كنت فاكر.",
+      "التحويش هو درع الأمان اللي بيحميك من مفاجآت الأيام.",
+      "خليك فخور بكل خطوة توفير بتنجح فيها مهما كانت صغيرة.",
+      "الفلوس أمانة، وحسن إدارتها بالتحويش دليل وعي ونضج.",
+      "ابدأ تحوش النهاردة عشان متتمنوش بكرة إنك كنت بدأت.",
+      "كل جنيه بتوفره هو طوبة جديدة في صرح استقلالك المالي.",
+      "التحويش بيخليك صاحب قرارك ومش مضطر تقبل أي وضع مش مناسبك.",
+      "متخليش يوم يعدي من غير ما تكون حريص على فلوسك ووقتك.",
+      "الادخار مش معناه تعيش في ضيق، معناه تعيش بذكاء وتوازن.",
+      "الفلوس اللي بتجمعها بتعبك وعرقك تستاهل تحافظ عليها وتنميها.",
+      "كل هدف مالي كبير كان في يوم من الأيام مجرد رقم على ورق وحصالة فاضية.",
+      "لما تلتزم بالتحويش، بتثبت لنفسك إنك تقدر تسيطر على أي عادة.",
+      "خلي شعارك: أوفر الأول، وأصرف من اللي يتبقى بذكاء.",
+      "بالصبر والتحويش المستمر، مفيش هدف مالي هيفضل بعيد عن إيدك."
+    ];
+
+    const STORAGE_KEY = 'shared_piggy_bank_v2';
+    const THEME_KEY = 'shared_piggy_bank_theme_v1';
+    const MAX_MEMBERS = 10;
+
+    let appData = {
+      isSetup: false,
+      goalName: '',
+      goalPrice: 0,
+      members: [
+        { id: 'm1', name: 'المشارك 1' },
+        { id: 'm2', name: 'المشارك 2' }
+      ],
+      entries: [],
+      quotes: [...DEFAULT_QUOTES],
+      quoteOffset: 0
+    };
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark-mode', isDark);
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+
+    function toggleTheme() {
+      const nextDark = !document.body.classList.contains('dark-mode');
+      localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+      applyTheme(nextDark);
+    }
+
+    function loadTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      applyTheme(savedTheme === 'dark');
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => box.classList.remove('show'), 2400);
+    }
+
+    function clampCount(val) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return 2;
+      return Math.max(1, Math.min(MAX_MEMBERS, n));
+    }
+
+    function buildMemberInputs(containerId, count, existingNames = []) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const div = document.createElement('div');
+        div.className = 'form-group';
+        div.style.marginBottom = '4px';
+        const color = PALETTE[i % PALETTE.length];
+        const defaultName = existingNames[i] || `المشارك ${i + 1}`;
+        div.innerHTML = `
+          <label style="color: ${color.main};">اسم المشارك ${i + 1}</label>
+          <input type="text" data-member-idx="${i}" value="${escapeHTML(defaultName)}" required />
+        `;
+        container.appendChild(div);
+      }
+    }
+
+    function buildPresetButtons(containerId, inputId, containerMembersId, getCurrentNamesFn) {
+      const presets = [1, 2, 3, 4, 5, 10];
+      const box = document.getElementById(containerId);
+      const inputEl = document.getElementById(inputId);
+      box.innerHTML = '';
+
+      function syncActive(activeVal) {
+        box.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.val) === activeVal);
+        });
+      }
+
+      presets.forEach(num => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-btn';
+        btn.dataset.val = num;
+        btn.textContent = num === 1 ? 'فردي (1)' : `${num} أشخاص`;
+        btn.addEventListener('click', () => {
+          inputEl.value = num;
+          syncActive(num);
+          buildMemberInputs(containerMembersId, num, getCurrentNamesFn());
+        });
+        box.appendChild(btn);
+      });
+
+      inputEl.addEventListener('input', () => {
+        const c = clampCount(inputEl.value);
+        syncActive(c);
+        buildMemberInputs(containerMembersId, c, getCurrentNamesFn());
+      });
+
+      const initial = clampCount(inputEl.value);
+      syncActive(initial);
+    }
+
+    function getCurrentSetupNames() {
+      return Array.from(document.querySelectorAll('#setupMembersContainer input')).map(i => i.value.trim());
+    }
+
+    function getCurrentEditNames() {
+      return Array.from(document.querySelectorAll('#editMembersContainer input')).map(i => i.value.trim());
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          appData = { ...appData, ...parsed };
+          if (!Array.isArray(appData.members) || appData.members.length === 0) {
+            appData.members = [{ id: 'm1', name: 'المشارك 1' }];
+          }
+          if (!Array.isArray(appData.entries)) appData.entries = [];
+          if (!Array.isArray(appData.quotes) || appData.quotes.length === 0) {
+            appData.quotes = [...DEFAULT_QUOTES];
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('ar-EG', { maximumFractionDigits: 2 }) + ' ج.م';
+    }
+
+    function getDayIndex() {
+      const daysSinceEpoch = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+      const len = appData.quotes.length;
+      return (((daysSinceEpoch + (appData.quoteOffset || 0)) % len) + len) % len;
+    }
+
+    function renderQuote() {
+      const idx = getDayIndex();
+      document.getElementById('dailyQuoteText').textContent = `❖ ${appData.quotes[idx]} ❖`;
+      document.getElementById('quoteCounter').textContent = `رسالة اليوم (${idx + 1} من ${appData.quotes.length})`;
+    }
+
+    function nextQuote() {
+      appData.quoteOffset = (appData.quoteOffset || 0) + 1;
+      saveData();
+      renderQuote();
+    }
+
+    function computeMemberTotals() {
+      const totals = {};
+      appData.members.forEach(m => { totals[m.id] = 0; });
+      appData.entries.forEach(entry => {
+        if (totals[entry.memberId] === undefined) totals[entry.memberId] = 0;
+        const val = Number(entry.amount) || 0;
+        totals[entry.memberId] += entry.type === 'withdraw' ? -val : val;
+      });
+      return totals;
+    }
+
+    function renderApp() {
+      if (!appData.isSetup) {
+        document.getElementById('setupScreen').classList.remove('hidden');
+        document.getElementById('appScreen').classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('appScreen').classList.remove('hidden');
+      renderQuote();
+
+      const memberTotals = computeMemberTotals();
+      const totalSaved = Object.values(memberTotals).reduce((acc, v) => acc + v, 0);
+      const goalPrice = Math.max(1, Number(appData.goalPrice) || 1);
+      const remaining = Math.max(0, goalPrice - totalSaved);
+      const overallPct = Math.max(0, Math.min(100, (totalSaved / goalPrice) * 100));
+
+      document.getElementById('participantsBadge').textContent =
+        appData.members.length === 1 ? 'هدف فردي' : `هدف جماعي (${appData.members.length} مشاركين)`;
+      document.getElementById('displayGoalName').textContent = `✦ ${appData.goalName} ✦`;
+      document.getElementById('overallPercent').textContent = overallPct.toFixed(1) + '%';
+      document.getElementById('totalSavedDisplay').textContent = formatMoney(totalSaved);
+      document.getElementById('goalPriceDisplay').textContent = formatMoney(goalPrice);
+      document.getElementById('remainingDisplay').textContent = formatMoney(remaining);
+
+      const barContainer = document.getElementById('progressBarContainer');
+      barContainer.innerHTML = '';
+      let usedPct = 0;
+      appData.members.forEach((m, idx) => {
+        const amt = Math.max(0, memberTotals[m.id] || 0);
+        const rawPct = (amt / goalPrice) * 100;
+        const widthPct = Math.max(0, Math.min(100 - usedPct, rawPct));
+        usedPct += widthPct;
+        const color = PALETTE[idx % PALETTE.length];
+        const seg = document.createElement('div');
+        seg.className = 'progress-segment';
+        seg.style.width = widthPct + '%';
+        seg.style.backgroundColor = color.main;
+        seg.title = `${m.name}: ${formatMoney(amt)}`;
+        barContainer.appendChild(seg);
+      });
+
+      const leaderBanner = document.getElementById('leaderBanner');
+      if (totalSaved >= goalPrice) {
+        leaderBanner.innerHTML = `<strong>🎉 مبروك! تم الوصول لهدف "${escapeHTML(appData.goalName)}" بنجاح!</strong>`;
+      } else if (appData.members.length > 1 && totalSaved > 0) {
+        const sorted = [...appData.members].sort((a, b) => (memberTotals[b.id] || 0) - (memberTotals[a.id] || 0));
+        const top = sorted[0];
+        const second = sorted[1];
+        const diff = (memberTotals[top.id] || 0) - (memberTotals[second.id] || 0);
+        leaderBanner.innerHTML = `
+          <span>🏆 المتصدر حالياً: <strong>${escapeHTML(top.name)}</strong> (${formatMoney(memberTotals[top.id] || 0)})</span>
+          <span>الفرق عن التالي: <strong>${formatMoney(diff)}</strong></span>
+        `;
+      } else {
+        leaderBanner.innerHTML = `<span>💡 سجّل أول مبلغ وابدأ رحلة الوصول للهدف</span>`;
+      }
+
+      const cardsContainer = document.getElementById('membersCardsContainer');
+      cardsContainer.innerHTML = '';
+      appData.members.forEach((m, idx) => {
+        const color = PALETTE[idx % PALETTE.length];
+        const amt = memberTotals[m.id] || 0;
+        const shareOfGoal = (amt / goalPrice) * 100;
+        const shareOfSaved = totalSaved > 0 ? (amt / totalSaved) * 100 : 0;
+
+        const card = document.createElement('div');
+        card.className = 'card member-card';
+        card.style.borderTopColor = color.main;
+        card.innerHTML = `
+          <div class="member-header">
+            <div class="member-name calligraphy" style="color: ${color.main};">${escapeHTML(m.name)}</div>
+            <div class="share-pill" style="background: ${color.soft}; color: ${color.dark};">${shareOfSaved.toFixed(1)}% من المحوّش</div>
+          </div>
+          <div class="member-metrics">
+            <div>
+              <span>صافي المساهمة:</span>
+              <strong>${formatMoney(amt)}</strong>
+            </div>
+            <div>
+              <span>نسبته من الهدف:</span>
+              <strong>${shareOfGoal.toFixed(1)}%</strong>
+            </div>
+          </div>
+          <div class="add-box">
+            <input type="number" id="amt_${escapeHTML(m.id)}" min="0.01" step="any" placeholder="المبلغ..." />
+            <select id="type_${escapeHTML(m.id)}">
+              <option value="deposit">+ إيداع</option>
+              <option value="withdraw">- سحب</option>
+            </select>
+            <button type="button" class="tx-btn" style="background: ${color.main};" onclick="addTransaction('${escapeHTML(m.id)}')">تسجيل</button>
+          </div>
+        `;
+        cardsContainer.appendChild(card);
+
+        const inputEl = card.querySelector(`#amt_${CSS.escape(m.id)}`);
+        inputEl.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addTransaction(m.id);
+          }
+        });
+      });
+
+      const listEl = document.getElementById('historyList');
+      if (appData.entries.length === 0) {
+        listEl.innerHTML = '<li style="text-align: center; color: #9ca3af; padding: 16px;">لسه مفيش عمليات متسجلة.. ابدأوا النهاردة!</li>';
+      } else {
+        const memberMap = {};
+        appData.members.forEach((m, idx) => {
+          memberMap[m.id] = { name: m.name, color: PALETTE[idx % PALETTE.length] };
+        });
+
+        listEl.innerHTML = appData.entries
+          .slice()
+          .reverse()
+          .map(entry => {
+            const info = memberMap[entry.memberId] || { name: 'مشارك سابق', color: PALETTE[0] };
+            const isWithdraw = entry.type === 'withdraw';
+            const prefix = isWithdraw ? '- ' : '+ ';
+            return `
+              <li class="history-item">
+                <div>
+                  <span class="history-tag calligraphy" style="background: ${info.color.soft}; color: ${info.color.dark};">${escapeHTML(info.name)}</span>
+                  <strong class="${isWithdraw ? 'amount-withdraw' : ''}">${prefix}${formatMoney(entry.amount)}</strong>
+                </div>
+                <div>
+                  <span style="color: #6b7280; font-size: 12px;">${escapeHTML(entry.date)}</span>
+                  <button class="delete-entry" onclick="deleteEntry('${escapeHTML(entry.id)}')" title="حذف">✕</button>
+                </div>
+              </li>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    document.getElementById('setupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const gName = document.getElementById('goalNameInput').value.trim();
+      const gPrice = parseFloat(document.getElementById('goalPriceInput').value);
+      const count = clampCount(document.getElementById('setupCountInput').value);
+      const inputs = Array.from(document.querySelectorAll('#setupMembersContainer input'));
+
+      if (!gName || isNaN(gPrice) || gPrice <= 0) {
+        showToast('اكتب اسم الهدف وسعراً صحيحاً');
+        return;
+      }
+
+      appData.goalName = gName;
+      appData.goalPrice = gPrice;
+      appData.members = inputs.slice(0, count).map((inp, i) => ({
+        id: 'm_' + (i + 1),
+        name: inp.value.trim() || `المشارك ${i + 1}`
+      }));
+      appData.entries = [];
+      appData.isSetup = true;
+      saveData();
+      renderApp();
+    });
+
+    function addTransaction(memberId) {
+      const inputEl = document.getElementById(`amt_${memberId}`);
+      const typeEl = document.getElementById(`type_${memberId}`);
+      const amount = parseFloat(inputEl.value);
+      const type = typeEl ? typeEl.value : 'deposit';
+
+      if (isNaN(amount) || amount <= 0) {
+        showToast('من فضلك اكتب مبلغاً أكبر من الصفر');
+        return;
+      }
+
+      const today = new Date().toLocaleDateString('ar-EG', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+
+      appData.entries.push({
+        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        memberId,
+        type,
+        amount,
+        date: today
+      });
+
+      inputEl.value = '';
+      saveData();
+      renderApp();
+      showToast(type === 'withdraw' ? 'تم تسجيل السحب' : 'تمت إضافة المبلغ بنجاح');
+    }
+
+    function deleteEntry(id) {
+      if (confirm('عايز تمسح العملية دي؟')) {
+        appData.entries = appData.entries.filter(item => item.id !== id);
+        saveData();
+        renderApp();
+      }
+    }
+
+    function openQuotesModal() {
+      document.getElementById('quotesTextarea').value = appData.quotes.join('\n');
+      document.getElementById('quotesModal').classList.add('active');
+    }
+
+    function saveCustomQuotes() {
+      const lines = document
+        .getElementById('quotesTextarea')
+        .value.split('\n')
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) {
+        showToast('لازم تكتب جملة واحدة على الأقل');
+        return;
+      }
+
+      appData.quotes = lines;
+      appData.quoteOffset = 0;
+      saveData();
+      renderQuote();
+      closeModal('quotesModal');
+      showToast('تم حفظ الجمل التحفيزية');
+    }
+
+    function openEditGoalModal() {
+      document.getElementById('editGoalName').value = appData.goalName;
+      document.getElementById('editGoalPrice').value = appData.goalPrice;
+      const editCount = document.getElementById('editCountInput');
+      editCount.value = appData.members.length;
+      buildPresetButtons('editPresets', 'editCountInput', 'editMembersContainer', getCurrentEditNames);
+      buildMemberInputs(
+        'editMembersContainer',
+        appData.members.length,
+        appData.members.map(m => m.name)
+      );
+      document.getElementById('editGoalModal').classList.add('active');
+    }
+
+    function saveEditedGoal() {
+      const gName = document.getElementById('editGoalName').value.trim();
+      const gPrice = parseFloat(document.getElementById('editGoalPrice').value);
+      const count = clampCount(document.getElementById('editCountInput').value);
+      const inputs = Array.from(document.querySelectorAll('#editMembersContainer input'));
+
+      if (!gName || isNaN(gPrice) || gPrice <= 0) {
+        showToast('تأكد من إدخال اسم الهدف وسعر صحيح');
+        return;
+      }
+
+      const updatedMembers = [];
+      for (let i = 0; i < count; i++) {
+        const oldMember = appData.members[i];
+        updatedMembers.push({
+          id: oldMember ? oldMember.id : 'm_' + (i + 1) + '_' + Date.now(),
+          name: (inputs[i] && inputs[i].value.trim()) || `المشارك ${i + 1}`
+        });
+      }
+
+      appData.goalName = gName;
+      appData.goalPrice = gPrice;
+      appData.members = updatedMembers;
+      saveData();
+      renderApp();
+      closeModal('editGoalModal');
+      showToast('تم تحديث البيانات');
+    }
+
+    function copySummaryReport() {
+      const totals = computeMemberTotals();
+      const totalSaved = Object.values(totals).reduce((a, b) => a + b, 0);
+      const goalPrice = Math.max(1, Number(appData.goalPrice) || 1);
+      const remaining = Math.max(0, goalPrice - totalSaved);
+      const pct = Math.max(0, Math.min(100, (totalSaved / goalPrice) * 100)).toFixed(1);
+
+      const lines = [
+        `✦ ملخص حصّالتنا: ${appData.goalName} ✦`,
+        `الإنجاز: ${pct}% (${formatMoney(totalSaved)} من ${formatMoney(goalPrice)})`,
+        `المتبقي: ${formatMoney(remaining)}`,
+        `--- مساهمات المشاركين ---`,
+        ...appData.members.map(m => `• ${m.name}: ${formatMoney(totals[m.id] || 0)}`)
+      ];
+
+      navigator.clipboard?.writeText(lines.join('\n')).then(
+        () => showToast('تم نسخ الملخص للمشاركة'),
+        () => showToast('تعذر النسخ تلقائياً')
+      );
+    }
+
+    function openBackupModal() {
+      document.getElementById('backupTextarea').value = JSON.stringify(appData, null, 2);
+      document.getElementById('backupModal').classList.add('active');
+    }
+
+    function copyBackupText() {
+      const txt = document.getElementById('backupTextarea').value;
+      navigator.clipboard?.writeText(txt).then(
+        () => showToast('تم نسخ كود النسخة الاحتياطية'),
+        () => showToast('انسخه يدوياً من المربع')
+      );
+    }
+
+    function importBackupData() {
+      try {
+        const raw = JSON.parse(document.getElementById('backupTextarea').value);
+        if (!raw || !Array.isArray(raw.members) || raw.members.length === 0) {
+          showToast('صيغة البيانات غير صالحة');
+          return;
+        }
+        appData = {
+          ...appData,
+          ...raw,
+          members: raw.members.slice(0, MAX_MEMBERS),
+          isSetup: true
+        };
+        saveData();
+        renderApp();
+        closeModal('backupModal');
+        showToast('تمت استعادة البيانات بنجاح');
+      } catch (e) {
+        showToast('تأكد من صحة كود JSON');
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function resetAllData() {
+      if (confirm('هل أنت متأكد إنك عايز تمسح كل البيانات وتبدأ من الأول؟')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    loadTheme();
+    buildPresetButtons('setupPresets', 'setupCountInput', 'setupMembersContainer', getCurrentSetupNames);
+    buildMemberInputs('setupMembersContainer', 2, ['المشارك 1', 'المشارك 2']);
+    loadData();
+    renderApp();
+  </script>
+</body>
+</html>
